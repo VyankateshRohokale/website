@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="404" height="244" rx="14" fill="rgba(127,127,127,0.10)" stroke="#7e807f" stroke-width="2.5"/>
+  <path d="M8 44 H412" stroke="#7e807f" stroke-width="2.5"/>
+  <circle cx="30" cy="26" r="5" fill="#d65cab"/><circle cx="48" cy="26" r="5" fill="#33b8a4"/><circle cx="66" cy="26" r="5" fill="#7e807f" opacity="0.6"/>
+  <path d="M210 44 V252" stroke="#7e807f" stroke-width="2.5" opacity="0.6"/>
+  <!-- code pane -->
+  <g stroke-width="5">
+    <path d="M30 70 H60" stroke="#d65cab"/><path d="M70 70 H130" stroke="#7e807f" opacity="0.6"/>
+    <path d="M44 92 H84" stroke="#33b8a4"/><path d="M94 92 H176" stroke="#7e807f" opacity="0.6"/>
+    <path d="M44 114 H70" stroke="#33b8a4"/><path d="M80 114 H150" stroke="#7e807f" opacity="0.6"/>
+    <path d="M58 136 H92" stroke="#d65cab"/><path d="M102 136 H168" stroke="#7e807f" opacity="0.6"/>
+    <path d="M58 158 H84" stroke="#33b8a4"/><path d="M94 158 H138" stroke="#7e807f" opacity="0.6"/>
+    <path d="M44 180 H100" stroke="#7e807f" opacity="0.6"/>
+    <path d="M30 202 H44" stroke="#d65cab"/>
+  </g>
+  <!-- graph pane -->
+  <g stroke="#33b8a4" stroke-width="2.5">
+    <path d="M312 82 L270 128"/><path d="M312 82 L354 128"/><path d="M270 128 L248 178"/><path d="M270 128 L292 178"/><path d="M354 128 L376 178"/>
+  </g>
+  <g stroke-width="2.5" fill="rgba(127,127,127,0.18)">
+    <circle cx="312" cy="82" r="16" stroke="#d65cab"/>
+    <circle cx="270" cy="128" r="12" stroke="#33b8a4"/><circle cx="354" cy="128" r="12" stroke="#33b8a4"/>
+    <circle cx="248" cy="178" r="10" stroke="#7e807f"/><circle cx="292" cy="178" r="10" stroke="#7e807f"/><circle cx="376" cy="178" r="10" stroke="#7e807f"/>
+  </g>
+  <!-- valid badge -->
+  <circle cx="372" cy="224" r="14" fill="#33b8a4" stroke="none"/>
+  <path d="M365 224 L370 229 L380 218" stroke="#fffffe" stroke-width="3.5"/>
+</svg>

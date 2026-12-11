@@ -1,8 +1,12 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./styles.module.scss";
-import { faCode, faLaptopCode, faScrewdriverWrench, faHouse } from "@fortawesome/free-solid-svg-icons";
-import ToolCard from "./ToolCard";
+import GroupItem from "./GroupItem";
+import { tools, kinds } from "./tools";
+
+// the first tool of a group is shown large, with its preview image
+const featuredIds = { runtime: "nodeWot", tool: "tdCode", service: "playground" };
+const groupClass = { runtime: styles.runtimes, tool: styles.devTools, service: styles.services };
 
 export default function ToolsSection() {
     return (
@@ -18,81 +22,32 @@ export default function ToolsSection() {
                 </p>
 
                 <div className={styles.toolsSection__tools}>
-                    {/* node-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="node wot"
-                        description="A fast and extensible framework to connect any device with your browser and backend applications."
-                        docLink="/docs/node-wot/API"
-                        githubRepo="eclipse-thingweb/node-wot"
-                        gridAreaClass={styles.nodeWot}
-                    />
-
-                    {/* td-code */}
-                    <ToolCard
-                        icon={faCode}
-                        title="td code"
-                        description="VS Code extension for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://marketplace.visualstudio.com/items?itemName=arces-wot.td-code"
-                        githubRepo="eclipse-thingweb/td-code"
-                        gridAreaClass={styles.tdCode}
-                    />
-
-                    {/* dart-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="dart wot"
-                        description="Framework to build Web of Things applications in Dart and Flutter."
-                        githubRepo="eclipse-thingweb/dart_wot"
-                        gridAreaClass={styles.dartWot}
-                    />
-
-                    {/* wotpy */}
-                    <ToolCard
-                        icon={faCode}
-                        title="wotpy"
-                        description="A WoT runtime in Python for Thing and Consumer applications."
-                        docLink="https://eclipse-thingweb.github.io/wotpy/"
-                        githubRepo="eclipse-thingweb/wotpy"
-                        gridAreaClass={styles.wotpy}
-                    />
-
-                    {/* wam */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="wam"
-                        description="WoT Application Manager - a CLI to quickly build a Web of Things application."
-                        githubRepo="eclipse-thingweb/wam"
-                        gridAreaClass={styles.wam}
-                    />
-
-                    {/* playground */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="td playground"
-                        description="Browser application for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://playground.thingweb.io"
-                        githubRepo="eclipse-thingweb/playground"
-                        gridAreaClass={styles.playground}
-                    />
-
-                    {/* domus-tdd */}
-                    <ToolCard
-                        icon={faHouse}
-                        title="domus tdd"
-                        description="Semantic storage for device metadata based on W3C Thing Description information model."
-                        githubRepo="eclipse-thingweb/domus-tdd-api"
-                        gridAreaClass={styles.domusTdd}
-                    />
-
-                    {/* td-tools */}
-                    <ToolCard
-                        icon={faScrewdriverWrench}
-                        title="td tools"
-                        description="Utility libraries for W3C Thing Descriptions and Thing Models."
-                        githubRepo="eclipse-thingweb/td-tools"
-                        gridAreaClass={styles.tdTools}
-                    />
+                    {kinds.map(({ kind, title, text }) => {
+                        const items = tools.filter((tool) => tool.kind === kind);
+                        const featured = items.find((tool) => tool.id === featuredIds[kind]);
+                        return (
+                            <section
+                                key={kind}
+                                className={clsx(styles.group, groupClass[kind])}
+                                aria-labelledby={`tools-group-${kind}`}
+                            >
+                                <header className={styles.group__header}>
+                                    <h3 id={`tools-group-${kind}`} className={styles.group__title}>
+                                        {title}
+                                    </h3>
+                                    <p className={styles.group__text}>{text}</p>
+                                </header>
+                                <div className={styles.group__items}>
+                                    <GroupItem tool={featured} featured className={styles.featured} />
+                                    {items
+                                        .filter((tool) => tool !== featured)
+                                        .map((tool) => (
+                                            <GroupItem key={tool.id} tool={tool} />
+                                        ))}
+                                </div>
+                            </section>
+                        );
+                    })}
                 </div>
             </div>
         </section>
