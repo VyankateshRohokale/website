@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- links -->
+  <g stroke="#33b8a4" stroke-width="2.5" stroke-dasharray="2 7">
+    <path d="M118 60 C 170 60 170 135 205 135"/>
+    <path d="M118 135 H205"/>
+    <path d="M118 210 C 170 210 170 135 205 135"/>
+    <path d="M275 135 C 310 135 310 70 362 70"/>
+    <path d="M275 135 C 310 135 310 200 362 200"/>
+  </g>
+  <!-- devices -->
+  <g stroke="#7e807f" stroke-width="2.5" fill="rgba(127,127,127,0.10)">
+    <rect x="48" y="36" width="70" height="48" rx="10"/>
+    <rect x="48" y="111" width="70" height="48" rx="10"/>
+    <rect x="48" y="186" width="70" height="48" rx="10"/>
+  </g>
+  <g stroke="#d65cab" stroke-width="3">
+    <path d="M62 66 L72 56 L80 62 L92 48 L104 58"/>
+    <circle cx="70" cy="135" r="6"/><path d="M84 135 H104"/>
+    <path d="M64 218 V204 M76 218 V196 M88 218 V208 M100 218 V200"/>
+  </g>
+  <!-- node-wot hexagon -->
+  <path d="M240 82 L282 106 V164 L240 188 L198 164 V106 Z" fill="rgba(95,160,78,0.16)" stroke="#5FA04E" stroke-width="4"/>
+  <g stroke="#5FA04E" stroke-width="5">
+    <path d="M222 130 L214 140 L222 150"/><path d="M258 130 L266 140 L258 150"/><path d="M246 126 L234 154"/>
+  </g>
+  <!-- browser -->
+  <g stroke="#7e807f" stroke-width="2.5" fill="rgba(127,127,127,0.10)">
+    <rect x="362" y="38" width="86" height="64" rx="10"/>
+    <rect x="362" y="168" width="86" height="64" rx="10"/>
+  </g>
+  <g stroke="#33b8a4" stroke-width="3">
+    <path d="M362 56 H448"/>
+    <path d="M376 74 H420 M376 86 H406"/>
+    <path d="M378 190 H432 M378 204 H416 M378 218 H426"/>
+    <circle cx="372" cy="47" r="0.5"/><circle cx="381" cy="47" r="0.5"/><circle cx="390" cy="47" r="0.5"/>
+  </g>
+  <circle cx="436" cy="82" r="5" fill="#d65cab" stroke="none"/>
+  <circle cx="440" cy="204" r="5" fill="#d65cab" stroke="none"/>
+</svg>

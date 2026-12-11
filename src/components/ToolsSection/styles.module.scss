@@ -1,4 +1,4 @@
-/****** Tools section *******/
+/****** Tools section (variant A: bento) *******/
 
 .toolsSection {
     position: relative;
@@ -6,7 +6,8 @@
     p,
     h1,
     h2,
-    h3 {
+    h3,
+    h4 {
         margin: 0;
     }
 
@@ -14,140 +15,54 @@
     &__subheader {
         text-align: center;
     }
+}
 
-    &__tools {
-        margin-top: 5rem;
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-template-rows: repeat(8, 16rem);
-        grid-template-areas:
-            "node-wot"
-            "dart-wot"
-            "domus-tdd"
-            "td-playground"
-            "td-tools"
-            "td-code"
-            "wotpy"
-            "wam";
-        gap: 1rem;
+// square tile that holds a brand logo or an icon. Always light, so every logo stays readable in dark mode
+.logo {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background-color: #fffffe;
+    border: 1px solid var(--neutral-clr-200);
 
-        .tool {
-            background-color: var(--neutral-clr-50);
-            border: 1px solid var(--neutral-clr-200);
-            box-shadow:
-                1px 1px 10px var(--box-shadow-clr),
-                inset 0px 0px 5px var(--box-shadow-clr);
-            border-radius: 1rem;
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: flex-end;
-            overflow: hidden;
+    img {
+        width: 62%;
+        height: 62%;
+        object-fit: contain;
+    }
+}
 
-            &__img {
-                width: 100%;
-                height: 100%;
-                border-radius: 7px;
-                margin-bottom: 1rem;
-            }
+// docs and GitHub buttons, always visible (there is no hover on touch screens)
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
 
-            &__icon,
-            &__title {
-                color: var(--neutral-clr-900);
-            }
-
-            &__icon {
-                font-size: 2.5rem;
-                color: var(--neutral-clr-400);
-                margin-bottom: 1rem;
-                transition: all 300ms ease-in-out;
-            }
-
-            &__title {
-                margin-bottom: 0.5rem;
-            }
-
-            &__description {
-                font-weight: var(--fw-medium);
-                color: var(--neutral-clr-600);
-            }
-
-            &__btnContainer {
-                margin-top: 0;
-                height: 0;
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: flex-start;
-                gap: 0.5rem;
-                transition: all 300ms ease-in-out;
-
-                .btn {
-                    width: fit-content;
-                    font-size: var(--fs-footer);
-                    border-radius: 50vw;
-                    padding: 0.5rem 0.75rem;
-                    transform: translateY(4rem);
-                    opacity: 0;
-                    transition: all 300ms ease-in-out;
-                }
-            }
-
-            &:hover {
-                .tool__icon {
-                    color: var(--ifm-color-primary);
-                    font-size: 2rem;
-                }
-
-                .tool__btnContainer {
-                    margin-top: 1rem;
-                    height: 2.25rem;
-
-                    .btn {
-                        transform: translateY(0);
-                        opacity: 1;
-                    }
-                }
-            }
-        }
-
-        .nodeWot {
-            grid-area: node-wot;
-        }
-
-        .playground {
-            grid-area: td-playground;
-        }
-
-        .dartWot {
-            grid-area: dart-wot;
-        }
-
-        .tdTools {
-            grid-area: td-tools;
-        }
-
-        .domusTdd {
-            grid-area: domus-tdd;
-        }
-
-        .tdCode {
-            grid-area: td-code;
-        }
-
-        .wam {
-            grid-area: wam;
-        }
-
-        .wotpy {
-            grid-area: wotpy;
-        }
+    .btn {
+        width: fit-content;
+        font-size: var(--fs-footer);
+        border-radius: 50vw;
+        padding: 0.5rem 0.75rem;
     }
 }
 
 .btn__icon {
     font-size: 1em;
+}
+
+.btn__stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn__pending {
+    visibility: hidden;
 }
 
 .btn__divider {
@@ -165,32 +80,257 @@
     font-size: 0.85rem;
 }
 
-@media screen and (min-width: 768px) {
-    .toolsSection {
-        &__tools {
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(5, 16rem);
-            grid-template-areas:
-                "node-wot node-wot"
-                "dart-wot domus-tdd"
-                "td-playground td-tools"
-                "wam td-code"
-                "wotpy wotpy";
+// the shared look of a box
+%box {
+    background-color: var(--neutral-clr-50);
+    border: 1px solid var(--neutral-clr-200);
+    box-shadow:
+        1px 1px 10px var(--box-shadow-clr),
+        inset 0px 0px 5px var(--box-shadow-clr);
+    border-radius: 1rem;
+}
+
+// ---- the box ----
+.card {
+    @extend %box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    transition:
+        border-color 300ms ease-in-out,
+        transform 300ms ease-in-out;
+
+    &:hover {
+        border-color: var(--ifm-color-primary);
+        transform: translateY(-2px);
+    }
+
+    &__art {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 8rem;
+        margin: 1rem 1rem 0;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 1.25rem;
+        margin-top: auto;
+    }
+
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    &__tag {
+        font-family: var(--ff-secondary);
+        font-size: 0.75rem;
+        color: var(--neutral-clr-600);
+        background-color: var(--neutral-clr-75);
+        border: 1px solid var(--neutral-clr-100);
+        border-radius: 50vw;
+        padding: 0.2rem 0.65rem;
+    }
+
+    &__title {
+        color: var(--neutral-clr-900);
+    }
+
+    &__description {
+        font-weight: var(--fw-medium);
+        color: var(--neutral-clr-600);
+        flex: 1;
+    }
+
+    // featured box
+    &--hero {
+        background: linear-gradient(160deg, var(--neutral-clr-50) 45%, rgba(51, 184, 164, 0.16));
+
+        .card__title {
+            font-size: var(--fs-h2);
+        }
+
+        .card__description {
+            font-size: 1.1rem;
+            max-width: 34rem;
+        }
+    }
+
+    &--wide {
+        background: linear-gradient(160deg, var(--neutral-clr-50) 50%, rgba(214, 92, 171, 0.1));
+    }
+
+    // runtimes get a bigger logo
+    &--medium .logo {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    // helpers: compact, logo next to the title
+    &--small {
+        .logo {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+
+        .card__body {
+            padding: 1rem 1.25rem;
+            gap: 0.5rem;
+        }
+
+        .card__title {
+            font-size: 1.15rem;
+        }
+
+        .card__description {
+            font-size: 0.95rem;
         }
     }
 }
 
+// ---- variant A: bento ----
+.toolsSection__tools {
+    margin-top: 5rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-template-areas:
+        "node-wot"
+        "wotpy"
+        "td-code"
+        "kotlin-wot"
+        "playground"
+        "dart-wot"
+        "wam"
+        "domus-tdd"
+        "ui-wot"
+        "td-tools"
+        "node-red";
+}
+
+.nodeWot {
+    grid-area: node-wot;
+}
+.wotpy {
+    grid-area: wotpy;
+}
+.tdCode {
+    grid-area: td-code;
+}
+.kotlinWot {
+    grid-area: kotlin-wot;
+}
+.playground {
+    grid-area: playground;
+}
+.dartWot {
+    grid-area: dart-wot;
+}
+.wam {
+    grid-area: wam;
+}
+.domusTdd {
+    grid-area: domus-tdd;
+}
+.uiWot {
+    grid-area: ui-wot;
+}
+.tdTools {
+    grid-area: td-tools;
+}
+.nodeRed {
+    grid-area: node-red;
+}
+
+// phones: one column, previews get their own aspect ratio so nothing jumps while images load
+.card__art {
+    flex: none;
+    aspect-ratio: var(--ratio);
+    min-height: 0;
+}
+
+@media screen and (min-width: 768px) {
+    .toolsSection__tools {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "node-wot node-wot"
+            "td-code wotpy"
+            "td-code kotlin-wot"
+            "playground playground"
+            "dart-wot wam"
+            "domus-tdd ui-wot"
+            "td-tools node-red";
+    }
+
+    // wide boxes put the preview beside the text
+    .card--hero,
+    .card--wide {
+        flex-direction: row;
+        align-items: center;
+
+        .card__art {
+            order: 2;
+            flex: 0 0 46%;
+            margin: 1rem 1.25rem 1rem 0;
+        }
+
+        .card__body {
+            margin-top: 0;
+            flex: 1;
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .card--tall .card__art {
+        flex: 1 1 auto;
+        aspect-ratio: auto;
+        min-height: 8rem;
+    }
+}
+
 @media screen and (min-width: 1080px) {
-    .toolsSection {
-        &__tools {
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(5, 15rem);
-            grid-template-areas:
-                "node-wot td-code dart-wot"
-                "node-wot domus-tdd dart-wot"
-                "wam domus-tdd td-playground"
-                "td-tools td-tools td-playground"
-                "wotpy wotpy wotpy";
+    .toolsSection__tools {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 15.5rem) auto;
+        grid-template-areas:
+            "node-wot node-wot wotpy td-code"
+            "node-wot node-wot kotlin-wot td-code"
+            "playground playground dart-wot wam"
+            "domus-tdd ui-wot td-tools node-red";
+    }
+
+    // the featured box stacks: preview fills the top, text sits below
+    .card--hero {
+        flex-direction: column;
+        align-items: stretch;
+
+        .card__art {
+            order: 0;
+            flex: 1 1 auto;
+            aspect-ratio: auto;
+            min-height: 0;
+            margin: 1.25rem 1.25rem 0;
+        }
+
+        .card__body {
+            margin-top: auto;
         }
     }
 }
