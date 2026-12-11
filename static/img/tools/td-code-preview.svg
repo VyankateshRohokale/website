@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="284" height="244" rx="14" fill="rgba(127,127,127,0.10)" stroke="#7e807f" stroke-width="2.5"/>
+  <path d="M8 40 H292" stroke="#7e807f" stroke-width="2.5"/>
+  <path d="M24 31 H80" stroke="#007ACC" stroke-width="4"/>
+  <path d="M44 40 V252" stroke="#7e807f" stroke-width="2.5" opacity="0.5"/>
+  <g stroke="#7e807f" stroke-width="4" opacity="0.5">
+    <path d="M20 66 H30"/><path d="M20 88 H30"/><path d="M20 110 H30"/><path d="M20 132 H30"/><path d="M20 154 H30"/><path d="M20 176 H30"/><path d="M20 198 H30"/>
+  </g>
+  <g stroke-width="5">
+    <path d="M58 66 H84" stroke="#d65cab"/>
+    <path d="M70 88 H100" stroke="#33b8a4"/><path d="M110 88 H190" stroke="#7e807f" opacity="0.6"/>
+    <path d="M70 110 H92" stroke="#33b8a4"/><path d="M102 110 H160" stroke="#7e807f" opacity="0.6"/>
+    <path d="M82 132 H112" stroke="#d65cab"/><path d="M122 132 H214" stroke="#7e807f" opacity="0.6"/>
+    <path d="M82 154 H104" stroke="#33b8a4"/><path d="M114 154 H170" stroke="#7e807f" opacity="0.6"/>
+    <path d="M70 176 H126" stroke="#7e807f" opacity="0.6"/>
+    <path d="M58 198 H72" stroke="#d65cab"/>
+  </g>
+  <!-- error squiggle + hint -->
+  <path d="M122 140 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" stroke="#d65cab" stroke-width="2"/>
+  <rect x="132" y="210" width="144" height="28" rx="8" fill="rgba(214,92,171,0.14)" stroke="#d65cab" stroke-width="2"/>
+  <path d="M146 224 H198 M206 224 H260" stroke="#d65cab" stroke-width="3.5"/>
+</svg>

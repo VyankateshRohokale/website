@@ -1,8 +1,17 @@
 import React from "react";
 import clsx from "clsx";
 import styles from "./styles.module.scss";
-import { faCode, faLaptopCode, faScrewdriverWrench, faHouse } from "@fortawesome/free-solid-svg-icons";
-import ToolCard from "./ToolCard";
+import BentoCard from "./BentoCard";
+import ToolRow from "./ToolRow";
+import { tools } from "./tools";
+
+// the three boxes that get the bento treatment (with preview images), everything else goes into the list
+const featured = [
+    ["nodeWot", "hero"],
+    ["playground", "wide"],
+    ["tdCode", "tall"],
+];
+const featuredIds = featured.map(([id]) => id);
 
 export default function ToolsSection() {
     return (
@@ -18,82 +27,21 @@ export default function ToolsSection() {
                 </p>
 
                 <div className={styles.toolsSection__tools}>
-                    {/* node-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="node wot"
-                        description="A fast and extensible framework to connect any device with your browser and backend applications."
-                        docLink="/docs/node-wot/API"
-                        githubRepo="eclipse-thingweb/node-wot"
-                        gridAreaClass={styles.nodeWot}
-                    />
-
-                    {/* td-code */}
-                    <ToolCard
-                        icon={faCode}
-                        title="td code"
-                        description="VS Code extension for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://marketplace.visualstudio.com/items?itemName=arces-wot.td-code"
-                        githubRepo="eclipse-thingweb/td-code"
-                        gridAreaClass={styles.tdCode}
-                    />
-
-                    {/* dart-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="dart wot"
-                        description="Framework to build Web of Things applications in Dart and Flutter."
-                        githubRepo="eclipse-thingweb/dart_wot"
-                        gridAreaClass={styles.dartWot}
-                    />
-
-                    {/* wotpy */}
-                    <ToolCard
-                        icon={faCode}
-                        title="wotpy"
-                        description="A WoT runtime in Python for Thing and Consumer applications."
-                        docLink="https://eclipse-thingweb.github.io/wotpy/"
-                        githubRepo="eclipse-thingweb/wotpy"
-                        gridAreaClass={styles.wotpy}
-                    />
-
-                    {/* wam */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="wam"
-                        description="WoT Application Manager - a CLI to quickly build a Web of Things application."
-                        githubRepo="eclipse-thingweb/wam"
-                        gridAreaClass={styles.wam}
-                    />
-
-                    {/* playground */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="td playground"
-                        description="Browser application for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://playground.thingweb.io"
-                        githubRepo="eclipse-thingweb/playground"
-                        gridAreaClass={styles.playground}
-                    />
-
-                    {/* domus-tdd */}
-                    <ToolCard
-                        icon={faHouse}
-                        title="domus tdd"
-                        description="Semantic storage for device metadata based on W3C Thing Description information model."
-                        githubRepo="eclipse-thingweb/domus-tdd-api"
-                        gridAreaClass={styles.domusTdd}
-                    />
-
-                    {/* td-tools */}
-                    <ToolCard
-                        icon={faScrewdriverWrench}
-                        title="td tools"
-                        description="Utility libraries for W3C Thing Descriptions and Thing Models."
-                        githubRepo="eclipse-thingweb/td-tools"
-                        gridAreaClass={styles.tdTools}
-                    />
+                    {featured.map(([id, size]) => (
+                        <BentoCard key={id} size={size} tool={tools.find((tool) => tool.id === id)} />
+                    ))}
                 </div>
+
+                <h3 id="tools-more" className={styles.toolsSection__listTitle}>
+                    More from Thingweb
+                </h3>
+                <ul className={styles.toolsSection__list} aria-labelledby="tools-more">
+                    {tools
+                        .filter(({ id }) => !featuredIds.includes(id))
+                        .map((tool) => (
+                            <ToolRow key={tool.id} tool={tool} />
+                        ))}
+                </ul>
             </div>
         </section>
     );
