@@ -1,10 +1,31 @@
-import React from "react";
+import React, { useRef } from "react";
 import clsx from "clsx";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import styles from "./styles.module.scss";
-import { faCode, faLaptopCode, faScrewdriverWrench, faHouse } from "@fortawesome/free-solid-svg-icons";
-import ToolCard from "./ToolCard";
+import BentoCard from "./BentoCard";
+import StripCard from "./StripCard";
+import { tools } from "./tools";
+
+// two-row bento with varied sizes
+const featured = [
+    ["nodeWot", "hero"],
+    ["playground", "wide"],
+    ["tdCode", "medium"],
+    ["wotpy", "medium"],
+];
+const featuredIds = featured.map(([id]) => id);
 
 export default function ToolsSection() {
+    const strip = useRef(null);
+
+    const scrollStrip = (direction) => {
+        const el = strip.current;
+        if (el) {
+            el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
+        }
+    };
+
     return (
         <section className={styles.toolsSection} id="tools-section">
             <div className={clsx("container", "section-wrapper")}>
@@ -18,81 +39,33 @@ export default function ToolsSection() {
                 </p>
 
                 <div className={styles.toolsSection__tools}>
-                    {/* node-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="node wot"
-                        description="A fast and extensible framework to connect any device with your browser and backend applications."
-                        docLink="/docs/node-wot/API"
-                        githubRepo="eclipse-thingweb/node-wot"
-                        gridAreaClass={styles.nodeWot}
-                    />
+                    {featured.map(([id, size]) => (
+                        <BentoCard key={id} size={size} tool={tools.find((tool) => tool.id === id)} />
+                    ))}
+                </div>
 
-                    {/* td-code */}
-                    <ToolCard
-                        icon={faCode}
-                        title="td code"
-                        description="VS Code extension for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://marketplace.visualstudio.com/items?itemName=arces-wot.td-code"
-                        githubRepo="eclipse-thingweb/td-code"
-                        gridAreaClass={styles.tdCode}
-                    />
-
-                    {/* dart-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="dart wot"
-                        description="Framework to build Web of Things applications in Dart and Flutter."
-                        githubRepo="eclipse-thingweb/dart_wot"
-                        gridAreaClass={styles.dartWot}
-                    />
-
-                    {/* wotpy */}
-                    <ToolCard
-                        icon={faCode}
-                        title="wotpy"
-                        description="A WoT runtime in Python for Thing and Consumer applications."
-                        docLink="https://eclipse-thingweb.github.io/wotpy/"
-                        githubRepo="eclipse-thingweb/wotpy"
-                        gridAreaClass={styles.wotpy}
-                    />
-
-                    {/* wam */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="wam"
-                        description="WoT Application Manager - a CLI to quickly build a Web of Things application."
-                        githubRepo="eclipse-thingweb/wam"
-                        gridAreaClass={styles.wam}
-                    />
-
-                    {/* playground */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="td playground"
-                        description="Browser application for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://playground.thingweb.io"
-                        githubRepo="eclipse-thingweb/playground"
-                        gridAreaClass={styles.playground}
-                    />
-
-                    {/* domus-tdd */}
-                    <ToolCard
-                        icon={faHouse}
-                        title="domus tdd"
-                        description="Semantic storage for device metadata based on W3C Thing Description information model."
-                        githubRepo="eclipse-thingweb/domus-tdd-api"
-                        gridAreaClass={styles.domusTdd}
-                    />
-
-                    {/* td-tools */}
-                    <ToolCard
-                        icon={faScrewdriverWrench}
-                        title="td tools"
-                        description="Utility libraries for W3C Thing Descriptions and Thing Models."
-                        githubRepo="eclipse-thingweb/td-tools"
-                        gridAreaClass={styles.tdTools}
-                    />
+                <div className={styles.more}>
+                    <div className={styles.more__header}>
+                        <h3 id="tools-more" className={styles.more__title}>
+                            More repositories
+                        </h3>
+                        <div className={styles.more__arrows}>
+                            <button type="button" aria-label="Scroll repositories left" onClick={() => scrollStrip(-1)}>
+                                <FontAwesomeIcon icon={faChevronLeft} />
+                            </button>
+                            <button type="button" aria-label="Scroll repositories right" onClick={() => scrollStrip(1)}>
+                                <FontAwesomeIcon icon={faChevronRight} />
+                            </button>
+                        </div>
+                    </div>
+                    {/* scrollable region: focusable so keyboard users can scroll it with the arrow keys */}
+                    <ul className={styles.strip} ref={strip} tabIndex={0} aria-labelledby="tools-more">
+                        {tools
+                            .filter(({ id }) => !featuredIds.includes(id))
+                            .map((tool) => (
+                                <StripCard key={tool.id} tool={tool} />
+                            ))}
+                    </ul>
                 </div>
             </div>
         </section>

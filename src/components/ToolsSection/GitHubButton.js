@@ -5,6 +5,7 @@ import styles from "./styles.module.scss";
 import clsx from "clsx";
 
 export default function GitHubButton({ repo }) {
+    // null = loading, false = failed, number = stars
     const [stars, setStars] = useState(null);
 
     useEffect(() => {
@@ -13,16 +14,17 @@ export default function GitHubButton({ repo }) {
                 const res = await fetch(`https://api.github.com/repos/${repo}`);
                 const { stargazers_count } = await res.json();
 
-                if (typeof stargazers_count === "number") {
-                    setStars(stargazers_count);
-                }
+                setStars(typeof stargazers_count === "number" ? stargazers_count : false);
             } catch (err) {
                 console.error("Error fetching GitHub stars:", err);
+                setStars(false);
             }
         };
 
         void fetchStars();
     }, [repo]);
+
+    const hasStars = typeof stars === "number";
 
     return (
         <a
@@ -30,15 +32,17 @@ export default function GitHubButton({ repo }) {
             className={clsx("btn", "btn-tertiary", styles.btn)}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={hasStars ? `${repo} on GitHub, ${stars} stars` : `${repo} on GitHub`}
         >
             <span className={styles.btn__icon}>
                 <FontAwesomeIcon icon={faGithub} />
             </span>
-            {stars !== null && (
-                <>
+            {/* The stars are always laid out (but hidden while loading) so the button does not change size when they arrive */}
+            {stars !== false && (
+                <span className={clsx(styles.btn__stars, !hasStars && styles.btn__pending)} aria-hidden="true">
                     <span className={styles.btn__divider}></span>
-                    <span className={styles.btn__right}>{stars} Stars</span>
-                </>
+                    <span className={styles.btn__right}>{hasStars ? stars : "000"} Stars</span>
+                </span>
             )}
         </a>
     );
