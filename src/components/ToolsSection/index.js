@@ -1,10 +1,31 @@
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
 import styles from "./styles.module.scss";
-import { faCode, faLaptopCode, faScrewdriverWrench, faHouse } from "@fortawesome/free-solid-svg-icons";
-import ToolCard from "./ToolCard";
+import BentoCard from "./BentoCard";
+import { tools, kinds } from "./tools";
+
+// size of each box in the bento grid, in reading order
+const layout = [
+    ["nodeWot", "hero"],
+    ["wotpy", "medium"],
+    ["tdCode", "tall"],
+    ["kotlinWot", "medium"],
+    ["playground", "wide"],
+    ["dartWot", "medium"],
+    ["wam", "small"],
+    ["domusTdd", "small"],
+    ["uiWot", "small"],
+    ["tdTools", "small"],
+    ["nodeRed", "small"],
+];
+
+const filters = [{ kind: "all", title: "All" }, ...kinds];
 
 export default function ToolsSection() {
+    const [filter, setFilter] = useState("all");
+    const isFiltered = filter !== "all";
+    const visible = tools.filter((tool) => !isFiltered || tool.kind === filter).length;
+
     return (
         <section className={styles.toolsSection} id="tools-section">
             <div className={clsx("container", "section-wrapper")}>
@@ -17,82 +38,36 @@ export default function ToolsSection() {
                     Descriptions and services to manage your devices. Pick what you need, use as you see fit.{" "}
                 </p>
 
-                <div className={styles.toolsSection__tools}>
-                    {/* node-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="node wot"
-                        description="A fast and extensible framework to connect any device with your browser and backend applications."
-                        docLink="/docs/node-wot/API"
-                        githubRepo="eclipse-thingweb/node-wot"
-                        gridAreaClass={styles.nodeWot}
-                    />
+                <div className={styles.filter} role="group" aria-label="Filter tools by type">
+                    {filters.map(({ kind, title }) => {
+                        const count = kind === "all" ? tools.length : tools.filter((tool) => tool.kind === kind).length;
+                        return (
+                            <button
+                                key={kind}
+                                type="button"
+                                className={clsx(styles.filter__btn, filter === kind && styles["filter__btn--active"])}
+                                aria-pressed={filter === kind}
+                                onClick={() => setFilter(kind)}
+                            >
+                                {title}
+                                <span className={styles.filter__count}>{count}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+                <p className={styles.srOnly} role="status">
+                    Showing {visible} tools
+                </p>
 
-                    {/* td-code */}
-                    <ToolCard
-                        icon={faCode}
-                        title="td code"
-                        description="VS Code extension for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://marketplace.visualstudio.com/items?itemName=arces-wot.td-code"
-                        githubRepo="eclipse-thingweb/td-code"
-                        gridAreaClass={styles.tdCode}
-                    />
-
-                    {/* dart-wot */}
-                    <ToolCard
-                        icon={faCode}
-                        title="dart wot"
-                        description="Framework to build Web of Things applications in Dart and Flutter."
-                        githubRepo="eclipse-thingweb/dart_wot"
-                        gridAreaClass={styles.dartWot}
-                    />
-
-                    {/* wotpy */}
-                    <ToolCard
-                        icon={faCode}
-                        title="wotpy"
-                        description="A WoT runtime in Python for Thing and Consumer applications."
-                        docLink="https://eclipse-thingweb.github.io/wotpy/"
-                        githubRepo="eclipse-thingweb/wotpy"
-                        gridAreaClass={styles.wotpy}
-                    />
-
-                    {/* wam */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="wam"
-                        description="WoT Application Manager - a CLI to quickly build a Web of Things application."
-                        githubRepo="eclipse-thingweb/wam"
-                        gridAreaClass={styles.wam}
-                    />
-
-                    {/* playground */}
-                    <ToolCard
-                        icon={faLaptopCode}
-                        title="td playground"
-                        description="Browser application for validating and designing W3C Thing Descriptions and Thing Models."
-                        docLink="https://playground.thingweb.io"
-                        githubRepo="eclipse-thingweb/playground"
-                        gridAreaClass={styles.playground}
-                    />
-
-                    {/* domus-tdd */}
-                    <ToolCard
-                        icon={faHouse}
-                        title="domus tdd"
-                        description="Semantic storage for device metadata based on W3C Thing Description information model."
-                        githubRepo="eclipse-thingweb/domus-tdd-api"
-                        gridAreaClass={styles.domusTdd}
-                    />
-
-                    {/* td-tools */}
-                    <ToolCard
-                        icon={faScrewdriverWrench}
-                        title="td tools"
-                        description="Utility libraries for W3C Thing Descriptions and Thing Models."
-                        githubRepo="eclipse-thingweb/td-tools"
-                        gridAreaClass={styles.tdTools}
-                    />
+                <div
+                    className={clsx(styles.toolsSection__tools, isFiltered && styles["toolsSection__tools--filtered"])}
+                >
+                    {layout.map(([id, size]) => {
+                        const tool = tools.find((item) => item.id === id);
+                        return (
+                            <BentoCard key={id} size={size} tool={tool} hidden={isFiltered && tool.kind !== filter} />
+                        );
+                    })}
                 </div>
             </div>
         </section>
